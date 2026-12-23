@@ -1,0 +1,56 @@
+#!name=Claude 全套防风控分流 (PROXY 固定版)
+#!desc=Claude / Anthropic 核心、客服、监控、支付、反欺诈、人机验证、KYC (Persona/Yoti) 及埋点全套 42 条分流规则（无参数兼容版，直接走 PROXY）。建议在「配置 -> 模块」中拖到最顶部。
+#!category=AI
+
+[Rule]
+# === 1. Claude / Anthropic 核心与生态域名 ===
+DOMAIN-SUFFIX,claude.ai,PROXY
+DOMAIN-SUFFIX,anthropic.com,PROXY
+DOMAIN-SUFFIX,claude.com,PROXY
+DOMAIN-SUFFIX,claudeusercontent.com,PROXY
+DOMAIN-SUFFIX,claude.app,PROXY
+DOMAIN-SUFFIX,claudemcpcontent.com,PROXY
+DOMAIN-SUFFIX,claudemcpclient.com,PROXY
+DOMAIN-SUFFIX,clau.de,PROXY
+DOMAIN-SUFFIX,claude.dev,PROXY
+DOMAIN-SUFFIX,claude.site,PROXY
+DOMAIN-SUFFIX,claudeacademy.com,PROXY
+DOMAIN-SUFFIX,claude.new,PROXY
+DOMAIN-SUFFIX,ant.dev,PROXY
+DOMAIN-SUFFIX,anthropic.team,PROXY
+DOMAIN-SUFFIX,antspace.dev,PROXY
+DOMAIN-SUFFIX,chatbotclaude.com,PROXY
+DOMAIN-SUFFIX,claudepages.dev,PROXY
+DOMAIN-SUFFIX,claudestudio.com,PROXY
+
+# === 2. 认证、官网静态资源与 CDN ===
+DOMAIN-SUFFIX,anthropic.auth0.com,PROXY
+DOMAIN-SUFFIX,servd-anthropic-website.b-cdn.net,PROXY
+DOMAIN-SUFFIX,anthropic-com.ghost.io,PROXY
+DOMAIN-SUFFIX,anthropic.com.cdn.cloudflare.net,PROXY
+DOMAIN-SUFFIX,fcmtoken.googleapis.com,PROXY
+
+# === 3. 客服 (Intercom)、监控 (Datadog/Sentry)、支付与反欺诈 (Stripe/Sift) ===
+DOMAIN-SUFFIX,intercom.io,PROXY
+DOMAIN-SUFFIX,intercomcdn.com,PROXY
+DOMAIN-SUFFIX,intercomassets.com,PROXY
+DOMAIN-SUFFIX,intercom-messenger.com,PROXY
+DOMAIN-SUFFIX,us5.datadoghq.com,PROXY
+DOMAIN-SUFFIX,browser-intake-us5-datadoghq.com,PROXY
+DOMAIN-SUFFIX,r.stripe.com,PROXY
+DOMAIN-SUFFIX,us.sentry.io,PROXY
+DOMAIN-SUFFIX,siftscience.com,PROXY
+
+# === 4. 人机验证、KYC 身份核验 (Persona/Yoti) 与埋点统计 ===
+DOMAIN-SUFFIX,hcaptcha.com,PROXY
+DOMAIN-SUFFIX,challenges.cloudflare.com,PROXY
+DOMAIN-SUFFIX,withpersona.com,PROXY
+DOMAIN-SUFFIX,yoti.com,PROXY
+DOMAIN-SUFFIX,statsigapi.net,PROXY
+DOMAIN-SUFFIX,usefathom.com,PROXY
+
+# === 5. Anthropic / Claude 关联 IP 段 ===
+IP-CIDR,34.8.0.0/16,PROXY,no-resolve
+IP-CIDR,160.79.104.0/21,PROXY,no-resolve
+IP-CIDR,153.61.208.0/20,PROXY,no-resolve
+IP-CIDR,153.61.224.0/22,PROXY,no-resolve
